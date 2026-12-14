@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reservas | Hotel Andino Premium</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* DISEÑO DE RESERVAS */
+
+        .reservas-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 40px auto;
+            text-align: left;
+            align-items: start;
+        }
+
+        .formulario-reserva,
+        .resumen-reserva {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px #0001;
+        }
+
+        .formulario-reserva h3,
+        .resumen-reserva h3 {
+            font-size: 28px;
+            margin-top: 0;
+            color: var(--dark);
+        }
+
+        .formulario-reserva form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        .formulario-reserva input,
+        .formulario-reserva select {
+            padding: 14px;
+        }
+
+        .formulario-reserva textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+        }
+
+        .detalle {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .precio-total {
+            background: var(--cream);
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .precio-total strong {
+            display: block;
+            font-size: 38px;
+            color: #87612e;
+            margin-top: 10px;
+        }
+
+        .btn-reservar {
+            width: 100%;
+            padding: 17px;
+            background: #167d48;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-reservar:hover {
+            background: #116238;
+        }
+
+        .foto-reserva {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        #estadoReserva {
+            color: #87612e;
+            font-size: 14px;
+        }
+
+        /* DISEÑO PARA CELULARES */
+
+        @media (max-width: 850px) {
+
+            .reservas-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .formulario-reserva form {
+                grid-template-columns: 1fr;
+            }
+
+            .formulario-reserva,
+            .resumen-reserva {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <a class="brand" href="index (1).html">
+
+            ANDINO
+
+            <small>PREMIUM HOTEL</small>
+
+        </a>
+
+        <button id="menu"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="nav">
+
+            ☰
+
+        </button>
+
+        <nav id="nav">
+
+            <a href="index (1).html">Inicio</a>
+            <a href="habitaciones.html">Habitaciones</a>
+            <a href="sevicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+            <a class="btn" href="reservas.html">Reservar</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="section dark">
+
+            <span class="eyebrow">
+
+                TU PRÓXIMO DESTINO
+
+            </span>
+
+            <h1>Reserva tu estadía</h1>
+
+            <p>
+
+                Disfruta de una experiencia inolvidable
+                en Hotel Andino Premium.
+
+            </p>
+
+        </section>
+
+        <!-- SISTEMA DE RESERVAS -->
+
+        <section class="section">
+
+            <span class="eyebrow">
+
+                PLANIFICA TU VIAJE
+
+            </span>
+
+            <h2>Realiza tu reserva</h2>
+
+            <div class="reservas-grid">
+
+                <!-- FORMULARIO -->
+
+                <div class="formulario-reserva">
+
+                    <h3>Datos del huésped</h3>
+
+                    <form id="formReserva">
+
+                        <label class="campo-completo">
+
+                            Nombre completo
+
+                            <input type="text"
+                                   id="nombre"
+                                   placeholder="Nombres y apellidos"
+                                   required>
+
+                        </label>
+
+                        <label>
+
+                            Número de celular
+
+                            <input type="tel"
+                                   id="celular"
+                                   placeholder="Tu celular"
+                                   required>
+
+                        </label>
+
+                        <label>
+
+                            Correo electrónico
+
+                            <input type="email"
+                                   id="correo"
+                                   placeholder="Tu correo">
+
+                        </label>
+
+                        <label>
+
+                            Fecha de entrada
+
+                            <input type="date"
+                                   id="entrada"
+                                   required>
+
+                        </label>
+
+                        <label>
+
+                            Fecha de salida
+
+                            <input type="date"
+                                   id="salida"
+                                   required>
+
+                        </label>
+
+                        <label>
+
+                            Tipo de habitación
+
+                            <select id="tipo">
+
+                                <option value="Individual">
+                                    Individual - S/ 80
+                                </option>
+
+                                <option value="Matrimonial" selected>
+                                    Matrimonial - S/ 150
+                                </option>
+
+                                <option value="Suite">
+                                    Suite Premium - S/ 250
+                                </option>
+
+                            </select>
+
+                        </label>
+
+                        <label>
+
+                            Cantidad de huéspedes
+
+                            <select id="huespedes">
+
+                                <option value="1">1 persona</option>
+                                <option value="2" selected>2 personas</option>
+                                <option value="3">3 personas</option>
+                                <option value="4">4 personas</option>
+
+                            </select>
+
+                        </label>
+
+                        <label class="campo-completo">
+
+                            Solicitudes adicionales
+
+                            <textarea id="observaciones"
+                                      placeholder="Escribe alguna solicitud especial"></textarea>
+
+                        </label>
+
+                        <button type="submit"
+                                class="btn-reservar campo-completo">
+
+                            Reservar por WhatsApp
+
+                        </button>
+
+                        <p id="estadoReserva"
+                           class="campo-completo"
+                           role="status"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- RESUMEN DE RESERVA -->
+
+                <div class="resumen-reserva">
+
+                    <h3>Resumen de tu reserva</h3>
+
+                    <img id="fotoHabitacion"
+                         class="foto-reserva"
+                         src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900"
+                         alt="Habitación matrimonial">
+
+                    <div class="detalle">
+
+                        <span>Habitación</span>
+
+                        <strong id="resumenTipo">
+                            Matrimonial
+                        </strong>
+
+                    </div>
+
+                    <div class="detalle">
+
+                        <span>Precio por noche</span>
+
+                        <strong id="precioNoche">
+                            S/ 150.00
+                        </strong>
+
+                    </div>
+
+                    <div class="detalle">
+
+                        <span>Huéspedes</span>
+
+                        <strong id="resumenHuespedes">
+                            2
+                        </strong>
+
+                    </div>
+
+                    <div class="detalle">
+
+                        <span>Cantidad de noches</span>
+
+                        <strong id="cantidadNoches">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="precio-total">
+
+                        Total estimado
+
+                        <strong id="total">
+
+                            S/ 0.00
+
+                        </strong>
+
+                    </div>
+
+                    <p>
+
+                        La reserva está sujeta a disponibilidad
+                        y confirmación del hotel.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        © 2026 Hotel Andino Premium | Huaraz, Perú
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // NÚMERO DE WHATSAPP DEL HOTEL
+
+        const numero = "51939189667";
+
+
+        // PRECIOS Y FOTOGRAFÍAS
+
+        const habitaciones = {
+
+            Individual: {
+                precio: 80,
+                imagen: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900"
+            },
+
+            Matrimonial: {
+                precio: 150,
+                imagen: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900"
+            },
+
+            Suite: {
+                precio: 250,
+                imagen: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900"
+            }
+
+        };
+
+
+        // ELEMENTOS DEL FORMULARIO
+
+        const entrada = document.getElementById("entrada");
+        const salida = document.getElementById("salida");
+        const tipo = document.getElementById("tipo");
+        const huespedes = document.getElementById("huespedes");
+
+
+        // FECHAS DISPONIBLES PARA SELECCIONAR
+
+        function fechaLocal(fecha) {
+
+            const anio = fecha.getFullYear();
+
+            const mes = String(fecha.getMonth() + 1)
+                .padStart(2, "0");
+
+            const dia = String(fecha.getDate())
+                .padStart(2, "0");
+
+            return `${anio}-${mes}-${dia}`;
+
+        }
+
+        const hoy = new Date();
+
+        const manana = new Date(hoy);
+        manana.setDate(manana.getDate() + 1);
+
+        entrada.min = fechaLocal(hoy);
+        entrada.value = fechaLocal(hoy);
+
+        salida.min = fechaLocal(manana);
+        salida.value = fechaLocal(manana);
+
+
+        // ACTUALIZAR FECHA DE SALIDA
+
+        entrada.addEventListener("change", function() {
+
+            if (!entrada.value) return;
+
+            const siguiente = new Date(
+                entrada.value + "T12:00:00"
+            );
+
+            siguiente.setDate(siguiente.getDate() + 1);
+
+            salida.min = fechaLocal(siguiente);
+
+            if (!salida.value || salida.value < salida.min) {
+
+                salida.value = salida.min;
+
+            }
+
+            calcularReserva();
+
+        });
+
+
+        // CALCULAR PRECIO AUTOMÁTICAMENTE
+
+        function calcularReserva() {
+
+            const habitacion = habitaciones[tipo.value];
+
+            const diferencia =
+                new Date(salida.value) -
+                new Date(entrada.value);
+
+            const noches = Math.max(
+                0,
+                diferencia / 86400000
+            ) || 0;
+
+            const total = noches * habitacion.precio;
+
+            document.getElementById("resumenTipo")
+                .textContent = tipo.value;
+
+            document.getElementById("precioNoche")
+                .textContent = "S/ " +
+                habitacion.precio.toFixed(2);
+
+            document.getElementById("resumenHuespedes")
+                .textContent = huespedes.value;
+
+            document.getElementById("cantidadNoches")
+                .textContent = noches;
+
+            document.getElementById("total")
+                .textContent = "S/ " + total.toFixed(2);
+
+            document.getElementById("fotoHabitacion")
+                .src = habitacion.imagen;
+
+            document.getElementById("fotoHabitacion")
+                .alt = "Habitación " + tipo.value;
+
+            return { noches, total };
+
+        }
+
+
+        // ACTUALIZAR AL CAMBIAR LOS DATOS
+
+        salida.addEventListener("change", calcularReserva);
+        tipo.addEventListener("change", calcularReserva);
+        huespedes.addEventListener("change", calcularReserva);
+
+
+        // RECIBIR HABITACIÓN DESDE OTRA PÁGINA
+
+        const parametros = new URLSearchParams(
+            window.location.search
+        );
+
+        const habitacionElegida = parametros.get("tipo");
+
+        if (Object.hasOwn(habitaciones, habitacionElegida)) {
+
+            tipo.value = habitacionElegida;
+
+            huespedes.value =
+                habitacionElegida === "Individual" ? "1" : "2";
+
+        }
+
+        calcularReserva();
+
+
+        // ENVIAR RESERVA POR WHATSAPP
+
+        document.getElementById("formReserva")
+            .addEventListener("submit", function(e) {
+
+                e.preventDefault();
+
+                const nombre =
+                    document.getElementById("nombre").value;
+
+                const celular =
+                    document.getElementById("celular").value;
+
+                const correo =
+                    document.getElementById("correo").value;
+
+                const observaciones =
+                    document.getElementById("observaciones").value;
+
+                const reserva = calcularReserva();
+
+                if (reserva.noches <= 0) {
+
+                    alert("Selecciona fechas válidas.");
+
+                    return;
+
+                }
+
+                if (!/^519\d{8}$/.test(numero)) {
+
+                    alert("Configura el número de WhatsApp del hotel.");
+
+                    return;
+
+                }
+
+                const mensaje = `HOTEL ANDINO PREMIUM
+
+SOLICITUD DE RESERVA
+
+Nombre: ${nombre}
+Celular: ${celular}
+Correo: ${correo || "No indicado"}
+
+Entrada: ${entrada.value}
+Salida: ${salida.value}
+
+Habitación: ${tipo.value}
+Huéspedes: ${huespedes.value}
+Noches: ${reserva.noches}
+
+TOTAL ESTIMADO: S/ ${reserva.total.toFixed(2)}
+
+Observaciones:
+${observaciones || "Ninguna"}
+
+¿Podrían confirmar la disponibilidad?`;
+
+                const url = "https://wa.me/" + numero +
+                    "?text=" + encodeURIComponent(mensaje);
+
+                window.open(
+                    url,
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+
+                document.getElementById("estadoReserva")
+                    .textContent =
+                    "Continúa en WhatsApp y envía tu solicitud.";
+
+            });
+
+
+        // MENÚ PARA CELULARES
+
+        const menu = document.getElementById("menu");
+        const nav = document.getElementById("nav");
+
+        menu.addEventListener("click", function() {
+
+            const abierto = nav.classList.toggle("open");
+
+            menu.setAttribute("aria-expanded", abierto);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

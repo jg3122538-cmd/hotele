@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galería | Hotel Andino Premium</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .foto {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .foto img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .foto:hover img {
+            transform: scale(1.1);
+        }
+
+        .foto span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, #000c);
+            color: white;
+            font-size: 18px;
+        }
+
+        /* VISOR DE FOTOGRAFÍAS */
+
+        .visor {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000e;
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .visor.activo {
+            display: flex;
+        }
+
+        .visor img {
+            width: auto;
+            height: auto;
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <a class="brand" href="index (1).html">
+            ANDINO
+            <small>PREMIUM HOTEL</small>
+        </a>
+
+        <button id="menu" aria-label="Abrir menú"
+                aria-expanded="false" aria-controls="nav">
+            ☰
+        </button>
+
+        <nav id="nav">
+
+            <a href="index (1).html">Inicio</a>
+            <a href="habitaciones.html">Habitaciones</a>
+            <a href="sevicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+
+            <a class="btn" href="reservas.html">
+                Reservar
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- GALERÍA DE FOTOGRAFÍAS -->
+
+        <section class="section">
+
+            <span class="eyebrow">
+                DESCUBRE NUESTRAS INSTALACIONES
+            </span>
+
+            <h2>Galería de fotografías</h2>
+
+            <p>
+                Conoce nuestros espacios y descubre
+                la experiencia de Hotel Andino Premium.
+            </p>
+
+            <div class="gallery">
+
+                <!-- FOTO 1 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1000"
+                         alt="Exterior del hotel"
+                         loading="lazy">
+
+                    <span>Nuestro hotel</span>
+
+                </div>
+
+                <!-- FOTO 2 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000"
+                         alt="Habitación individual"
+                         loading="lazy">
+
+                    <span>Habitación Individual</span>
+
+                </div>
+
+                <!-- FOTO 3 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1000"
+                         alt="Habitación matrimonial"
+                         loading="lazy">
+
+                    <span>Habitación Matrimonial</span>
+
+                </div>
+
+                <!-- FOTO 4 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1000"
+                         alt="Suite Premium"
+                         loading="lazy">
+
+                    <span>Suite Premium</span>
+
+                </div>
+
+                <!-- FOTO 5 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1000"
+                         alt="Instalaciones del hotel"
+                         loading="lazy">
+
+                    <span>Instalaciones</span>
+
+                </div>
+
+                <!-- FOTO 6 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=1000"
+                         alt="Desayuno"
+                         loading="lazy">
+
+                    <span>Nuestros desayunos</span>
+
+                </div>
+
+                <!-- FOTO 7 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1000"
+                         alt="Interior de habitación"
+                         loading="lazy">
+
+                    <span>Descanso y comodidad</span>
+
+                </div>
+
+                <!-- FOTO 8 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000"
+                         alt="Áreas del hotel"
+                         loading="lazy">
+
+                    <span>Áreas comunes</span>
+
+                </div>
+
+                <!-- FOTO 9 -->
+
+                <div class="foto">
+
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000"
+                         alt="Paisaje de montañas"
+                         loading="lazy">
+
+                    <span>Entre montañas</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INVITACIÓN A RESERVAR -->
+
+        <section class="section dark">
+
+            <span class="eyebrow">
+                TU PRÓXIMO DESTINO
+            </span>
+
+            <h2>Vive una experiencia inolvidable</h2>
+
+            <p>
+                Descubre la belleza de Huaraz
+                y disfruta de una estadía especial.
+            </p>
+
+            <a class="btn" href="reservas.html">
+                Reservar ahora
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- VISOR DE IMÁGENES -->
+
+    <div class="visor" id="visor">
+
+        <button class="cerrar" id="cerrar"
+                aria-label="Cerrar fotografía">
+            &times;
+        </button>
+
+        <img id="imagenGrande" alt="Fotografía ampliada">
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+        © 2026 Hotel Andino Premium | Huaraz, Perú
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MENÚ PARA CELULARES
+
+        const menu = document.getElementById("menu");
+        const nav = document.getElementById("nav");
+
+        menu.addEventListener("click", function() {
+
+            const abierto = nav.classList.toggle("open");
+
+            menu.setAttribute("aria-expanded", abierto);
+
+        });
+
+
+        // AMPLIAR FOTOGRAFÍAS
+
+        const fotos = document.querySelectorAll(".foto img");
+        const visor = document.getElementById("visor");
+        const imagenGrande = document.getElementById("imagenGrande");
+        const cerrar = document.getElementById("cerrar");
+
+        fotos.forEach(foto => {
+
+            foto.addEventListener("click", function() {
+
+                imagenGrande.src = foto.src;
+                imagenGrande.alt = foto.alt;
+
+                visor.classList.add("activo");
+
+                document.body.style.overflow = "hidden";
+
+            });
+
+        });
+
+
+        // CERRAR FOTOGRAFÍA
+
+        function cerrarVisor() {
+
+            visor.classList.remove("activo");
+
+            document.body.style.overflow = "";
+
+        }
+
+        cerrar.addEventListener("click", cerrarVisor);
+
+
+        // CERRAR AL HACER CLIC FUERA
+
+        visor.addEventListener("click", function(e) {
+
+            if (e.target === visor) {
+
+                cerrarVisor();
+
+            }
+
+        });
+
+
+        // CERRAR CON LA TECLA ESCAPE
+
+        document.addEventListener("keydown", function(e) {
+
+            if (e.key === "Escape") {
+
+                cerrarVisor();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Hotel Constumbres Boutique | Huaraz</title>
+
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ==================== ENCABEZADO ==================== -->
+
+    <header>
+
+        <a class="brand" href="#inicio">
+            HUARAZ
+            <small>HOTEL COSTUMBRES</small>
+        </a>
+
+        <button id="menu"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="nav">
+            ☰
+        </button>
+
+        <nav id="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="habitaciones.html">Habitaciones</a>
+            <a href="sevicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+            <a class="btn" href="reservas.html">Reservar</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- ==================== INICIO ==================== -->
+
+        <section class="hero" id="inicio">
+
+            <div>
+                <span class="eyebrow">HUARAZ · PERÚ</span>
+
+                <h1>
+                    Tu descanso entre<br>
+                    las montañas
+                </h1>
+
+                <p>
+                    Descubre una experiencia de comodidad
+                    y tranquilidad.
+                </p>
+
+                <a class="btn" href="#habitaciones">
+                    Explorar habitaciones
+                </a>
+            </div>
+
+        </section>
+
+        <!-- ==================== RESERVAS ==================== -->
+
+        <section id="reservas" class="booking">
+
+            <h2>Planifica tu estadía</h2>
+
+            <form id="booking">
+
+                <label>
+                    Entrada
+                    <input type="date" id="entrada" required>
+                </label>
+
+                <label>
+                    Salida
+                    <input type="date" id="salida" required>
+                </label>
+
+                <label>
+                    Huéspedes
+
+                    <select id="huespedes">
+                        <option>1</option>
+                        <option selected>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                    </select>
+                </label>
+
+                <label>
+                    Habitación
+
+                    <select id="tipo">
+                        <option>Individual</option>
+                        <option selected>Matrimonial</option>
+                        <option>Suite</option>
+                    </select>
+                </label>
+
+                <button class="btn">
+                    Consultar reserva
+                </button>
+
+            </form>
+
+            <p id="resultado" role="status"></p>
+
+        </section>
+
+        <!-- ==================== HABITACIONES ==================== -->
+
+        <section class="section" id="habitaciones">
+
+            <span class="eyebrow">DESCANSO Y CONFORT</span>
+
+            <h2>Nuestras habitaciones</h2>
+
+            <div class="cards">
+
+                <!-- Habitación individual -->
+
+                <article>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80"
+                        alt="Habitación individual"
+                        loading="lazy">
+
+                    <div class="content">
+
+                        <h3>Individual</h3>
+
+                        <p>
+                            Un espacio acogedor para tu descanso.
+                        </p>
+
+                        <strong>
+                            S/ 80 <small>/ noche</small>
+                        </strong>
+
+                        <button class="btn choose"
+                                data-room="Individual">
+                            Reservar
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Habitación matrimonial -->
+
+                <article>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80"
+                        alt="Habitación matrimonial"
+                        loading="lazy">
+
+                    <div class="content">
+
+                        <h3>Matrimonial</h3>
+
+                        <p>
+                            Comodidad y encanto para dos personas.
+                        </p>
+
+                        <strong>
+                            S/ 150 <small>/ noche</small>
+                        </strong>
+
+                        <button class="btn choose"
+                                data-room="Matrimonial">
+                            Reservar
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Habitación suite -->
+
+                <article>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"
+                        alt="Suite"
+                        loading="lazy">
+
+                    <div class="content">
+
+                        <h3>Suite</h3>
+
+                        <p>
+                            Una experiencia especial con mayor amplitud.
+                        </p>
+
+                        <strong>
+                            S/ 250 <small>/ noche</small>
+                        </strong>
+
+                        <button class="btn choose"
+                                data-room="Suite">
+                            Reservar
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== SERVICIOS ==================== -->
+
+        <section id="servicios" class="section dark">
+
+            <span class="eyebrow">TODO PARA TU ESTADÍA</span>
+
+            <h2>Nuestros servicios</h2>
+
+            <div class="services">
+
+                <div>
+                    ◉
+                    <h3>Wi-Fi</h3>
+                    Conexión gratuita
+                </div>
+
+                <div>
+                    ☕
+                    <h3>Desayuno</h3>
+                    Empieza bien el día
+                </div>
+
+                <div>
+                    ◇
+                    <h3>Recepción</h3>
+                    Atención al huésped
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== GALERÍA ==================== -->
+
+        <section id="galeria" class="section">
+
+            <h2>Galería</h2>
+
+            <div class="gallery">
+
+                <img
+                    src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+                    alt="Instalaciones de hotel"
+                    loading="lazy">
+
+                <img
+                    src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80"
+                    alt="Interior de hotel"
+                    loading="lazy">
+
+                <img
+                    src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80"
+                    alt="Habitación de hotel"
+                    loading="lazy">
+
+            </div>
+
+        </section>
+
+        <!-- ==================== CONTACTO ==================== -->
+
+        <section id="contacto" class="section contact">
+
+            <h2>Contáctanos</h2>
+
+            <p>Huaraz, Áncash, Perú</p>
+
+            <p>Consulta tu próxima estadía con nosotros.</p>
+
+            <button class="btn" id="contactButton">
+                Contactar por WhatsApp
+            </button>
+
+            <p id="contactStatus" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+
+    <footer>
+        © 2026 Hotel Andino Premium · Sitio demostrativo
+    </footer>
+
+    <!-- ==================== WHATSAPP FLOTANTE ==================== -->
+
+    <button id="whatsapp" aria-label="Contactar por WhatsApp">
+        WhatsApp
+    </button>
+
+</body>
+
+</html>

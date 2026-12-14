@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Servicios | Hotel Andino Premium</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <a class="brand" href="index (1).html">
+            ANDINO
+            <small>HOTEL COSTUMBRES</small>
+        </a>
+
+        <button id="menu" aria-label="Abrir menú"
+                aria-expanded="false" aria-controls="nav">
+            ☰
+        </button>
+
+        <nav id="nav">
+            <a href="index (1).html">Inicio</a>
+            <a href="habitaciones.html">Habitaciones</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+
+            <a class="btn" href="index (1).html">
+                Reservar
+            </a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="section">
+
+            <span class="eyebrow">
+                COMODIDAD Y CALIDAD
+            </span>
+
+            <h2>Nuestros servicios</h2>
+
+            <p>
+                Disfruta de una experiencia inolvidable
+                con los servicios de Hotel Andino Premium.
+            </p>
+
+            <div class="cards">
+
+                <!-- WIFI -->
+
+                <article>
+
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=900"
+                         alt="Conexión a internet">
+
+                    <div class="content">
+
+                        <h3>📶 Wi-Fi gratuito</h3>
+
+                        <p>
+                            Mantente conectado a internet
+                            durante tu estadía en nuestro hotel.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- DESAYUNO -->
+
+                <article>
+
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=900"
+                         alt="Desayuno del hotel">
+
+                    <div class="content">
+
+                        <h3>☕ Desayuno</h3>
+
+                        <p>
+                            Comienza tu mañana disfrutando
+                            de un delicioso desayuno.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- ESTACIONAMIENTO -->
+
+                <article>
+
+                    <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=900"
+                         alt="Estacionamiento">
+
+                    <div class="content">
+
+                        <h3>🚗 Estacionamiento</h3>
+
+                        <p>
+                            Un espacio para estacionar
+                            tu vehículo durante tu visita.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- RECEPCIÓN -->
+
+                <article>
+
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900"
+                         alt="Recepción del hotel">
+
+                    <div class="content">
+
+                        <h3>🛎️ Recepción</h3>
+
+                        <p>
+                            Atención personalizada para
+                            ayudarte durante tu estadía.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- LIMPIEZA -->
+
+                <article>
+
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=900"
+                         alt="Habitación limpia">
+
+                    <div class="content">
+
+                        <h3>🧹 Limpieza de habitaciones</h3>
+
+                        <p>
+                            Espacios limpios y ordenados
+                            para garantizar tu comodidad.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- INFORMACIÓN TURÍSTICA -->
+
+                <article>
+
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
+                         alt="Paisaje de montañas">
+
+                    <div class="content">
+
+                        <h3>🏔️ Información turística</h3>
+
+                        <p>
+                            Descubre los paisajes y atractivos
+                            turísticos de Huaraz y Áncash.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- INVITACIÓN A RESERVAR -->
+
+        <section class="section dark">
+
+            <span class="eyebrow">
+                VIVE UNA EXPERIENCIA ESPECIAL
+            </span>
+
+            <h2>Disfruta tu estadía con nosotros</h2>
+
+            <p>
+                Reserva tu habitación y descubre
+                la comodidad de Hotel Andino Premium.
+            </p>
+
+            <a class="btn" href="index (1).html ">
+                Reservar ahora
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+        © 2026 Hotel Andino Premium | Huaraz, Perú
+    </footer>
+
+    <!-- MENÚ PARA CELULARES -->
+
+    <script>
+
+        const menu = document.getElementById("menu");
+        const nav = document.getElementById("nav");
+
+        menu.addEventListener("click", function() {
+
+            const abierto = nav.classList.toggle("open");
+
+            menu.setAttribute("aria-expanded", abierto);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

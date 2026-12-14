@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto | Hotel Andino Premium</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* DISEÑO DE CONTACTO */
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            max-width: 1100px;
+            margin: 40px auto;
+            text-align: left;
+        }
+
+        .informacion,
+        .formulario-contacto {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px #0001;
+        }
+
+        .informacion h3,
+        .formulario-contacto h3 {
+            font-size: 28px;
+            color: var(--dark);
+            margin-top: 0;
+        }
+
+        .dato {
+            padding: 18px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .dato strong {
+            color: #87612e;
+            font-size: 17px;
+        }
+
+        .formulario-contacto form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .formulario-contacto textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .formulario-contacto .btn {
+            width: 100%;
+            padding: 16px;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background: #167d48;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #116238;
+        }
+
+        /* DISEÑO PARA CELULARES */
+
+        @media (max-width: 850px) {
+
+            .contacto-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .informacion,
+            .formulario-contacto {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <a class="brand" href="index (1).html">
+            ANDINO
+            <small>PREMIUM HOTEL</small>
+        </a>
+
+        <button id="menu"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="nav">
+            ☰
+        </button>
+
+        <nav id="nav">
+
+            <a href="index (1).html">Inicio</a>
+            <a href="habitaciones.html">Habitaciones</a>
+            <a href="sevicios.html">Servicios</a>
+            <a href="galeria.html">Galería</a>
+            <a href="contacto.html">Contacto</a>
+
+            <a class="btn" href="index (1).html ">
+                Reservar
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="section dark">
+
+            <span class="eyebrow">
+                ESTAMOS PARA ATENDERTE
+            </span>
+
+            <h1>Contáctanos</h1>
+
+            <p>
+                Estamos encantados de ayudarte a planificar
+                tu próxima estadía en Huaraz.
+            </p>
+
+        </section>
+
+        <!-- INFORMACIÓN Y FORMULARIO -->
+
+        <section class="section">
+
+            <span class="eyebrow">
+                COMUNÍCATE CON NOSOTROS
+            </span>
+
+            <h2>Estamos a tu disposición</h2>
+
+            <div class="contacto-grid">
+
+                <!-- INFORMACIÓN DEL HOTEL -->
+
+                <div class="informacion">
+
+                    <h3>Información de contacto</h3>
+
+                    <div class="dato">
+
+                        <strong>📍 Ubicación</strong>
+
+                        <p>Huaraz, Áncash, Perú</p>
+
+                    </div>
+
+                    <div class="dato">
+
+                        <strong>📞 Teléfono</strong>
+
+                        <p id="telefonoHotel">
+                            Número por configurar
+                        </p>
+
+                    </div>
+
+                    <div class="dato">
+
+                        <strong>✉️ Correo electrónico</strong>
+
+                        <p>Correo por configurar</p>
+
+                    </div>
+
+                    <div class="dato">
+
+                        <strong>🛎️ Recepción</strong>
+
+                        <p>Consulta nuestros horarios de atención.</p>
+
+                    </div>
+
+                    <button class="btn-whatsapp"
+                            onclick="abrirWhatsApp()">
+
+                        Contactar por WhatsApp
+
+                    </button>
+
+                </div>
+
+                <!-- FORMULARIO DE CONTACTO -->
+
+                <div class="formulario-contacto">
+
+                    <h3>Envíanos un mensaje</h3>
+
+                    <form id="formContacto">
+
+                        <label>
+
+                            Nombre completo
+
+                            <input type="text"
+                                   id="nombre"
+                                   placeholder="Escribe tu nombre"
+                                   required>
+
+                        </label>
+
+                        <label>
+
+                            Correo electrónico
+
+                            <input type="email"
+                                   id="correo"
+                                   placeholder="Tu correo electrónico"
+                                   required>
+
+                        </label>
+
+                        <label>
+
+                            Número de celular
+
+                            <input type="tel"
+                                   id="celular"
+                                   placeholder="Tu número de celular"
+                                   required>
+
+                        </label>
+
+                        <label>
+
+                            Motivo de consulta
+
+                            <select id="motivo">
+
+                                <option>Información general</option>
+                                <option>Reserva de habitación</option>
+                                <option>Precios y promociones</option>
+                                <option>Servicios del hotel</option>
+                                <option>Otros</option>
+
+                            </select>
+
+                        </label>
+
+                        <label>
+
+                            Mensaje
+
+                            <textarea id="mensaje"
+                                      placeholder="¿En qué podemos ayudarte?"
+                                      required></textarea>
+
+                        </label>
+
+                        <button type="submit" class="btn">
+
+                            Enviar mensaje por WhatsApp
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INVITACIÓN A RESERVAR -->
+
+        <section class="section dark">
+
+            <span class="eyebrow">
+                TU PRÓXIMA AVENTURA
+            </span>
+
+            <h2>Te esperamos en Huaraz</h2>
+
+            <p>
+                Disfruta de una experiencia especial
+                entre las montañas.
+            </p>
+
+            <a class="btn" href="index.html#reservas">
+
+                Reservar ahora
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        © 2026 Hotel Andino Premium | Huaraz, Perú
+
+    </footer>
+
+    <!-- BOTÓN FLOTANTE -->
+
+    <button id="whatsapp" onclick="abrirWhatsApp()">
+
+        WhatsApp
+
+    </button>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // NÚMERO DE WHATSAPP DEL HOTEL
+
+        const numero = "519XXXXXXXX";
+
+        const numeroValido = /^519\d{8}$/.test(numero);
+
+        if (numeroValido) {
+
+            document.getElementById("telefonoHotel").textContent =
+                "+" + numero;
+
+        }
+
+
+        // MENÚ PARA CELULARES
+
+        const menu = document.getElementById("menu");
+        const nav = document.getElementById("nav");
+
+        menu.addEventListener("click", function() {
+
+            const abierto = nav.classList.toggle("open");
+
+            menu.setAttribute("aria-expanded", abierto);
+
+        });
+
+
+        // ABRIR WHATSAPP
+
+        function enviarWhatsApp(mensaje) {
+
+            if (!numeroValido) {
+
+                alert("Configura el número de WhatsApp del hotel.");
+
+                return;
+
+            }
+
+            const url = "https://wa.me/" + numero +
+                "?text=" + encodeURIComponent(mensaje);
+
+            window.open(url, "_blank", "noopener,noreferrer");
+
+        }
+
+        function abrirWhatsApp() {
+
+            enviarWhatsApp(
+                "Hola, quisiera información sobre Hotel Andino Premium."
+            );
+
+        }
+
+
+        // ENVIAR FORMULARIO A WHATSAPP
+
+        document.getElementById("formContacto")
+            .addEventListener("submit", function(e) {
+
+                e.preventDefault();
+
+                const nombre = document.getElementById("nombre").value;
+                const correo = document.getElementById("correo").value;
+                const celular = document.getElementById("celular").value;
+                const motivo = document.getElementById("motivo").value;
+                const mensaje = document.getElementById("mensaje").value;
+
+                const texto = `Hola, Hotel Andino Premium.
+
+Nombre: ${nombre}
+Correo: ${correo}
+Celular: ${celular}
+Motivo: ${motivo}
+
+Mensaje:
+${mensaje}`;
+
+                enviarWhatsApp(texto);
+
+            });
+
+    </script>
+
+</body>
+
+</html>
